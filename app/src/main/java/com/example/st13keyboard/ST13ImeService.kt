@@ -48,7 +48,11 @@ class ST13ImeService : InputMethodService() {
         listOf("+", "=", "/", ":")
     )
 
-    override fun onCreateInputView(): View {
+override fun onEvaluateFullscreenMode(): Boolean {
+    return false
+}
+
+override fun onCreateInputView(): View {
         val outer = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             setPadding(dp(3), dp(3), dp(3), dp(3))
