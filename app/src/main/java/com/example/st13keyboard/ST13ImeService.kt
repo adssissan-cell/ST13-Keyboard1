@@ -19,16 +19,17 @@ class ST13ImeService : InputMethodService() {
     private lateinit var functionColumn: LinearLayout
 
 private val arKeys = listOf(
-    listOf("ض", "ش", "ئ"),
+    listOf("ض", "ش", "ذ"),
     listOf("ص", "س", "ء"),
     listOf("ث", "ي", "ؤ"),
     listOf("ق", "ب", "ر"),
-    listOf("ف", "ل", "لا"),
-    listOf("غ", "ا", "ى"),
-    listOf("ع", "ت", "ة"),
-    listOf("ه", "ن", "و"),
-    listOf("خ", "م", "ز"),
-    listOf("ح", "ك", "ظ")
+    listOf("ف", "ل", "ى"),
+    listOf("غ", "ا", "ة"),
+    listOf("ع", "ت", "و"),
+    listOf("ه", "ن", "ز"),
+    listOf("خ", "م", "ظ"),
+    listOf("ح", "ك", "د"),
+    listOf("ج", "ط")
 )
 
 private val enKeys = listOf(
@@ -59,7 +60,7 @@ override fun onCreateInputView(): View {
             orientation = LinearLayout.HORIZONTAL
             setPadding(dp(3), dp(3), dp(3), dp(3))
             setBackgroundColor(Color.rgb(24, 27, 33))
-            layoutParams = LinearLayout.LayoutParams(-1, dp(256))
+            layoutParams = LinearLayout.LayoutParams(-1, dp(300))
         }
 
         // الحروف تتحرك أفقياً، وعمود الوظائف يبقى ثابتاً على اليمين.
@@ -104,7 +105,7 @@ override fun onCreateInputView(): View {
             val keyColumn = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                layoutParams = LinearLayout.LayoutParams(dp(48), -1)
+                layoutParams = LinearLayout.LayoutParams(dp(56), -1)
             }
 
             group.forEach { key ->
@@ -150,7 +151,7 @@ override fun onCreateInputView(): View {
     private fun makeKey(label: String, action: () -> Unit): TextView {
         return TextView(this).apply {
             text = label
-            textSize = if (label.length > 2) 12f else 20f
+            textSize = if (label.length > 2) 12f else 23f
             setTextColor(Color.WHITE)
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
