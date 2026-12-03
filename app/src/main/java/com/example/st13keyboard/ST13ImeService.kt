@@ -18,29 +18,31 @@ class ST13ImeService : InputMethodService() {
     private lateinit var letterColumn: LinearLayout
     private lateinit var functionColumn: LinearLayout
 
-    private val arKeys = listOf(
-        listOf("ض", "ص", "ث"),
-        listOf("ق", "ف", "غ"),
-        listOf("ع", "ه", "خ"),
-        listOf("ح", "ج", "د"),
-        listOf("ش", "س", "ي"),
-        listOf("ب", "ل", "ا"),
-        listOf("ت", "ن", "م"),
-        listOf("ك", "ط", "ئ"),
-        listOf("ء", "ؤ", "ر"),
-        listOf("ز", "و", "ة")
-    )
-    private val enKeys = listOf(
-        listOf("Q", "W", "E"),
-        listOf("R", "T", "Y"),
-        listOf("U", "I", "O"),
-        listOf("P", "A", "S"),
-        listOf("D", "F", "G"),
-        listOf("H", "J", "K"),
-        listOf("L", "Z", "X"),
-        listOf("C", "V", "B"),
-        listOf("N", "M", ",")
-    )
+private val arKeys = listOf(
+    listOf("ض", "ش", "ئ"),
+    listOf("ص", "س", "ء"),
+    listOf("ث", "ي", "ؤ"),
+    listOf("ق", "ب", "ر"),
+    listOf("ف", "ل", "لا"),
+    listOf("غ", "ا", "ى"),
+    listOf("ع", "ت", "ة"),
+    listOf("ه", "ن", "و"),
+    listOf("خ", "م", "ز"),
+    listOf("ح", "ك", "ظ")
+)
+
+private val enKeys = listOf(
+    listOf("Q", "A", "Z"),
+    listOf("W", "S", "X"),
+    listOf("E", "D", "C"),
+    listOf("R", "F", "V"),
+    listOf("T", "G", "B"),
+    listOf("Y", "H", "N"),
+    listOf("U", "J", "M"),
+    listOf("I", "K"),
+    listOf("O", "L"),
+    listOf("P")
+)
     private val symbolKeys = listOf(
         listOf("1", "2", "3"), listOf("4", "5", "6"),
         listOf("7", "8", "9"), listOf("0", "@", "#"),
@@ -57,7 +59,7 @@ override fun onCreateInputView(): View {
             orientation = LinearLayout.HORIZONTAL
             setPadding(dp(3), dp(3), dp(3), dp(3))
             setBackgroundColor(Color.rgb(24, 27, 33))
-            layoutParams = LinearLayout.LayoutParams(-1, dp(248))
+            layoutParams = LinearLayout.LayoutParams(-1, dp(256))
         }
 
         // الحروف تتحرك أفقياً، وعمود الوظائف يبقى ثابتاً على اليمين.
@@ -102,7 +104,7 @@ override fun onCreateInputView(): View {
             val keyColumn = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                layoutParams = LinearLayout.LayoutParams(dp(44), -1)
+                layoutParams = LinearLayout.LayoutParams(dp(48), -1)
             }
 
             group.forEach { key ->
@@ -148,7 +150,7 @@ override fun onCreateInputView(): View {
     private fun makeKey(label: String, action: () -> Unit): TextView {
         return TextView(this).apply {
             text = label
-            textSize = if (label.length > 2) 12f else 19f
+            textSize = if (label.length > 2) 12f else 20f
             setTextColor(Color.WHITE)
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
